@@ -39,4 +39,17 @@ public class SlotService {
 	    }
 	    return dtos;
 	}
+	
+	public LessonSlotDto getSlot(Integer id) {
+		LessonSlot slot = lessonSlotRepository.findById(id).orElseThrow();
+		LessonSlotDto dto = new LessonSlotDto();
+		dto.setId(slot.getId());
+		dto.setLessonDate(slot.getLessonDate());
+		dto.setStartTime(slot.getStartTime());
+		dto.setCourseName(slot.getCourseName());
+		dto.setInstructorName(slot.getInstructorName());
+		dto.setFull(applicationRepository
+		.existsByLessonSlotIdAndCancelledFalse(slot.getId()));
+		return dto;
+		}
 }

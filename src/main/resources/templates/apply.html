@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>申込入力</h1>
+<p>
+	<span th:text="${slot.lessonDate}"></span>
+	<span th:text="${slot.startTime}"></span>
+	<span th:text="${slot.courseName}"></span>
+	<span th:text="${slot.instructorName}"></span>
+</p>
+<form th:action="@{/apply/confirm}" th:object="${applicationForm}" method="post">
+	<input type="hidden" th:field="*{slotId}">
+	<p>お名前 <input type="text" th:field="*{name}">
+	<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span></p>
+	<p>メールアドレス <input type="text" th:field="*{email}">
+	<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
+	<p>電話番号 <input type="text" th:field="*{phone}">
+	<span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span></p>
+	<p>備考 <textarea th:field="*{note}"></textarea>
+	<span th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></span></p>
+	<p><button type="submit">確認する</button></p>
+</form>
+</body>
+</html>
