@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" >
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>空き枠の一覧</h1>
+<p th:if="${message}"th:text="${message}"></p>
+<table>
+	<tr>
+		<th>日付</th>
+		<th>開始時間</th>
+		<th>コース</th>
+		<th>講師名</th>
+		<th></th>
+	</tr>
+	<tr th:each="slot:${slots}">
+	<td th:text="${slot.lessonDate}"></td>
+	<td th:text="${slot.startTime}"></td>
+	<td th:text="${slot.courseName}"></td>
+	<td th:text="${slot.instructorName}"></td>
+	<td>
+		<span th:if="${slot.full}">満席</span>
+		<a th:unless="${slot.full}" th:href="@{/apply(slotId=${slot.id})}">申し込む</a>
+	</td>
+	</tr>
+	</table>
+</body>
+</html>
