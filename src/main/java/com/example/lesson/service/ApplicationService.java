@@ -1,9 +1,12 @@
 package com.example.lesson.service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.lesson.dto.ApplicationDto;
 import com.example.lesson.entity.Application;
 import com.example.lesson.form.ApplicationForm;
 import com.example.lesson.repository.ApplicationRepository;
@@ -39,5 +42,24 @@ public class ApplicationService {
 	    application.setAppliedAt(LocalDateTime.now());
 	    applicationRepository.save(application);
 	    return true;
+	}
+	
+	public List<ApplicationDto> getApplications(){
+		List<Application> slots = applicationRepository.
+				findByCancelledFalseOrderByLessonSlotLessonDateAscLessonSlotStartTimeAsc();
+		List<ApplicationDto> dtos = new ArrayList<>();
+		for (Application application : slots) {
+			ApplicationDto dto = new ApplicationDto();
+			dto.setId(application.getId());
+			dto.setLessonDate(application.getLessonSlot().getLessonDate());
+			dto.setStartTime(application.getLessonSlot().getStartTime());
+			dto.setCourseName(application.getLessonSlot().getCourseName());
+			dto.setName(application.getName());
+			dto.setEmail(application.getEmail());
+			dto.setPhone(application.getPhone());
+			dto.setNote(application.getNote());
+			dtos.add(dto);
+		}
+		return dtos;
 	}
 }
