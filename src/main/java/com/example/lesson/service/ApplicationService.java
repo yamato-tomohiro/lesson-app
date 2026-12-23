@@ -62,4 +62,25 @@ public class ApplicationService {
 		}
 		return dtos;
 	}
+	
+	public ApplicationDto getApplication(Integer id) {
+		Application application = applicationRepository.findById(id).orElseThrow();
+		ApplicationDto dto = new ApplicationDto();
+		dto.setId(application.getId());
+		dto.setLessonDate(application.getLessonSlot().getLessonDate());
+		dto.setStartTime(application.getLessonSlot().getStartTime());
+		dto.setCourseName(application.getLessonSlot().getCourseName());
+		dto.setName(application.getName());
+		dto.setEmail(application.getEmail());
+		dto.setPhone(application.getPhone());
+		dto.setNote(application.getNote());
+		return dto;
+	}
+	
+	@Transactional
+	public void cancel(Integer id) {
+		Application application = applicationRepository.findById(id).orElseThrow();
+		application.setCancelled(true);
+		applicationRepository.save(application);
+	}
 }

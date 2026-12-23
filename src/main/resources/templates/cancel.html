@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>取り消し確認</h1>
+<p>次の申込を取り消しますか？</p>
+<p>
+	<span th:text="${app.lessonDate}"></span>
+	<span th:text="${app.startTime}"></span>
+	<span th:text="${app.courseName}"></span>
+	<span th:text="${app.name}"></span>
+</p>
+<form th:action="@{/admin/cancel}" method="post">
+<input type="hidden" name="id" th:value="${app.id}">
+<button type="submit">取り消す</button>
+</form>
+<p><a th:href="@{/admin}">戻る</a></p>
+</body>
+</html>
