@@ -23,9 +23,13 @@
 		<input type="hidden" th:field="*{note}">
 		<p><button type="submit">申し込む</button></p>
 	</form>
-	<form th:action="@{/apply}" method="get">
+	<form th:action="@{/apply/back}" method="post">
 		<input type="hidden" name="slotId" th:value="${applicationForm.slotId}">
-		<p><button type="submit">戻る</button></p>
+		<input type="hidden" name="name" th:value="${applicationForm.name}">
+		<input type="hidden" name="email" th:value="${applicationForm.email}">
+		<input type="hidden" name="phone" th:value="${applicationForm.phone}">
+		<input type="hidden" name="note" th:value="${applicationForm.note}">
+		<button type="submit">戻る</button>
 	</form>
 </body>
 </html>
