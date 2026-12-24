@@ -35,8 +35,7 @@ public class ApplyController {
 	}
 	
 	@PostMapping("/apply/confirm")
-	public String confirm(@Valid @ModelAttribute ApplicationForm form,
-		BindingResult bindingResult, Model model) {
+	public String confirm(@Valid @ModelAttribute ApplicationForm form,BindingResult bindingResult, Model model) {
 		if (bindingResult.hasErrors()) {
 			model.addAttribute("slot", slotService.getSlot(form.getSlotId()));
 			return "apply";
@@ -46,8 +45,7 @@ public class ApplyController {
 	}
 	
 	@PostMapping("/apply/complete")
-	public String complete(@ModelAttribute ApplicationForm form,
-	RedirectAttributes redirectAttributes) {
+	public String complete(@ModelAttribute ApplicationForm form,RedirectAttributes redirectAttributes) {
 	boolean applied = applicationService.apply(form);
 	if (!applied) {
 	redirectAttributes.addAttribute("message",
@@ -60,6 +58,13 @@ public class ApplyController {
 	@GetMapping("/apply/complete")
 	public String completePage() {
 	return "complete";
+	}
+	
+	@PostMapping("/apply/back")
+	public String back(@ModelAttribute ApplicationForm form, Model model) {
+		model.addAttribute("applicationForm" ,form);
+		model.addAttribute("slot",slotService.getSlot(form.getSlotId()));
+		return "apply";
 	}
 }
 
